@@ -12,7 +12,7 @@
 | 阶段 | 内容 | 状态 |
 |------|------|------|
 | 一 | 架构设计、目录结构、ER 设计 | ✅ 已完成 |
-| 二 | platform-common 基础框架 | ⏳ 待开始 |
+| 二 | platform-common 基础框架 | ✅ 已完成 |
 | 三 | data-service + feature-service | ⏳ 待开始 |
 | 四 | algorithm-zoo + training-service | ⏳ 待开始 |
 | 五 | tuning-service + experiment-service | ⏳ 待开始 |
@@ -69,15 +69,44 @@
 
 ## 快速开始
 
-> 第一阶段仅包含设计文档，尚无可运行服务。完整部署指南将在第十一阶段提供。
+### 环境准备
 
 ```bash
-# 克隆仓库
-git clone <repo-url> && cd mlops-platform
+# 安装依赖
+pip install -e platform-common -e admin-service
+pip install pytest pytest-asyncio pytest-cov httpx ruff black
 
-# 验证目录结构（第一阶段）
-bash -c 'for d in platform-common data-service feature-service training-service algorithm-zoo tuning-service experiment-service model-registry inference-service monitor-service admin-service gateway web-ui; do [ -d "$d" ] && echo "✅ $d" || echo "❌ $d"; done'
+# 启动基础设施（Docker 或本地 PostgreSQL + Redis）
+docker compose up -d
+# 或: sudo service postgresql start && sudo service redis-server start
+
+# 数据库迁移
+cd admin-service && alembic upgrade head && cd ..
+
+# 启动 admin-service
+export PYTHONPATH="platform-common/src:admin-service/src"
+python3 -m admin_service.main
 ```
+
+### API 验证
+
+```bash
+# 健康检查
+curl http://localhost:8009/health
+
+# 登录（默认 admin / Admin@123456）
+curl -X POST http://localhost:8009/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"Admin@123456"}'
+```
+
+### 运行测试
+
+```bash
+pytest platform-common/tests admin-service/tests -v --cov=platform_common --cov=admin_service
+```
+
+> 完整部署指南将在第十一阶段提供。第二阶段验证详见 [docs/architecture/06-phase2-verification.md](docs/architecture/06-phase2-verification.md)。
 
 ## 核心能力（规划）
 
