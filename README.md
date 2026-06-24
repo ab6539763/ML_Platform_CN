@@ -13,7 +13,7 @@
 |------|------|------|
 | 一 | 架构设计、目录结构、ER 设计 | ✅ 已完成 |
 | 二 | platform-common 基础框架 | ✅ 已完成 |
-| 三 | data-service + feature-service | ⏳ 待开始 |
+| 三 | data-service + feature-service | ✅ 已完成 |
 | 四 | algorithm-zoo + training-service | ⏳ 待开始 |
 | 五 | tuning-service + experiment-service | ⏳ 待开始 |
 | 六 | model-registry + inference-service | ⏳ 待开始 |

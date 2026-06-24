@@ -1,13 +1,13 @@
 [project]
 name = "mlops-platform"
-version = "0.2.0"
+version = "0.3.0"
 description = "企业级机器学习与神经网络算法综合平台（MLOps Platform）"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 
 [tool.uv.workspace]
-members = ["platform-common", "admin-service"]
+members = ["platform-common", "admin-service", "data-service", "feature-service"]
 
 [dependency-groups]
 dev = [
@@ -23,8 +23,8 @@ dev = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-testpaths = ["platform-common/tests", "admin-service/tests"]
-pythonpath = ["platform-common/src", "admin-service/src"]
+testpaths = ["platform-common/tests", "admin-service/tests", "data-service/tests", "feature-service/tests"]
+pythonpath = ["platform-common/src", "admin-service/src", "data-service/src", "feature-service/src"]
 addopts = "-v --tb=short"
 filterwarnings = ["ignore::DeprecationWarning"]
 markers = [
@@ -32,7 +32,7 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["platform_common", "admin_service"]
+source = ["platform_common", "admin_service", "data_service", "feature_service"]
 omit = ["*/tests/*", "*/alembic/*"]
 
 [tool.coverage.report]
@@ -42,14 +42,14 @@ show_missing = true
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-src = ["platform-common/src", "admin-service/src"]
+src = ["platform-common/src", "admin-service/src", "data-service/src", "feature-service/src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
 ignore = ["B008"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["platform_common", "admin_service"]
+known-first-party = ["platform_common", "admin_service", "data_service", "feature_service"]
 
 [tool.black]
 line-length = 100
@@ -58,6 +58,6 @@ target-version = ["py311"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["platform_common", "admin_service"]
-mypy_path = ["platform-common/src", "admin-service/src"]
+packages = ["platform_common", "admin_service", "data_service", "feature_service"]
+mypy_path = ["platform-common/src", "admin-service/src", "data-service/src", "feature-service/src"]
 ignore_missing_imports = true

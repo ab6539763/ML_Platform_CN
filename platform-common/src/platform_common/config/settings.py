@@ -33,6 +33,13 @@ class Settings(BaseSettings):
     # Redis
     redis_url: str = Field(default="redis://localhost:6379/0", alias="REDIS_URL")
 
+    # MinIO 对象存储
+    minio_endpoint: str = Field(default="localhost:9000", alias="MINIO_ENDPOINT")
+    minio_access_key: str = Field(default="mlops", alias="MINIO_ACCESS_KEY")
+    minio_secret_key: str = Field(default="mlops123456", alias="MINIO_SECRET_KEY")
+    minio_bucket: str = Field(default="mlops", alias="MINIO_BUCKET")
+    minio_secure: bool = Field(default=False, alias="MINIO_SECURE")
+
     # JWT
     jwt_secret_key: str = Field(
         default="change-me-in-production-use-a-long-random-string",
@@ -51,6 +58,10 @@ class Settings(BaseSettings):
     # 服务
     admin_service_host: str = Field(default="0.0.0.0", alias="ADMIN_SERVICE_HOST")
     admin_service_port: int = Field(default=8009, alias="ADMIN_SERVICE_PORT")
+    data_service_host: str = Field(default="0.0.0.0", alias="DATA_SERVICE_HOST")
+    data_service_port: int = Field(default=8001, alias="DATA_SERVICE_PORT")
+    feature_service_host: str = Field(default="0.0.0.0", alias="FEATURE_SERVICE_HOST")
+    feature_service_port: int = Field(default=8002, alias="FEATURE_SERVICE_PORT")
 
     # 日志
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")

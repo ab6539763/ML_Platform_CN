@@ -15,7 +15,13 @@ from platform_common.config.settings import get_settings
 from platform_common.database.base import Base
 from platform_common.models import (  # noqa: F401 — 确保模型被注册
     AuditLog,
+    DataQualityReport,
+    Dataset,
+    DatasetVersion,
+    FeaturePipeline,
+    FeatureSet,
     Permission,
+    Project,
     Role,
     Tenant,
     User,
@@ -55,6 +61,8 @@ def run_migrations_online() -> None:
     )
     with connectable.connect() as connection:
         connection.execute(text("CREATE SCHEMA IF NOT EXISTS auth"))
+        connection.execute(text("CREATE SCHEMA IF NOT EXISTS data"))
+        connection.execute(text("CREATE SCHEMA IF NOT EXISTS feature"))
         connection.commit()
         context.configure(
             connection=connection,
