@@ -1,0 +1,21 @@
+"""SQLAlchemy ORM 模型。"""
+
+from platform_common.models.audit import AuditLog
+from platform_common.models.auth import (
+    Permission,
+    Role,
+    RolePermission,
+    Tenant,
+    User,
+    UserRole,
+)
+
+__all__ = [
+    "AuditLog",
+    "Permission",
+    "Role",
+    "RolePermission",
+    "Tenant",
+    "User",
+    "UserRole",
+]
